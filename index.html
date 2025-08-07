@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malicious URL Detector - Project Explanation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Fira+Code:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        header {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5em 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2em auto;
+            padding: 0 1.5em;
+        }
+
+        section {
+            background-color: #fff;
+            padding: 2em;
+            margin-bottom: 2em;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5em;
+            margin-top: 0;
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin-top: 1.5em;
+            font-weight: 600;
+        }
+
+        h4 {
+            color: #34495e;
+            font-size: 1.2em;
+            margin-top: 1em;
+            font-weight: 500;
+        }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            margin-bottom: 1em;
+        }
+
+        li {
+            margin-bottom: 0.5em;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            background-color: #e9ecef;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            color: #c7254e;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1em;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9em;
+            margin-bottom: 1.5em;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        .key-points {
+            background-color: #e8f6fd;
+            border-left: 5px solid #3498db;
+            padding: 1em 1.5em;
+            margin-top: 1em;
+            margin-bottom: 1em;
+            border-radius: 4px;
+        }
+
+        .key-points h4 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 0.5em;
+        }
+
+        .summary-box {
+            background-color: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 1.5em;
+            margin-top: 2em;
+            border-radius: 8px;
+        }
+
+        .summary-box h2 {
+            color: #28a745;
+            border-bottom-color: #28a745;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5em 0;
+            color: #777;
+            font-size: 0.9em;
+            margin-top: 2em;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Malicious Website Detection Project</h1>
+        <p>Detailed Explanation of the Jupyter Notebook</p>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2>Project Overview</h2>
+            <p>This document provides a detailed explanation of the <code>malicious_url_detector.ipynb</code> Jupyter Notebook, which is designed for a **Malicious Website Detection Project**. It serves as a self-contained environment for the machine learning backend, encompassing feature extraction from URLs, model training, and URL classification.</p>
+            <div class="key-points">
+                <h4>Key Points:</h4>
+                <ul>
+                    <li>The notebook supports feature extraction from URLs, training machine learning models (though pre-trained models are primarily used), and classifying URLs.</li>
+                    <li>It can process both individual URLs and tabular data (e.g., a DataFrame of URLs).</li>
+                    <li>This section sets the stage for the subsequent code cells, which implement the described functionality.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Cell 2: Install Dependencies</h2>
+            <h3>Code:</h3>
+            <pre><code>!pip install pandas scikit-learn joblib</code></pre>
+            <p>This cell installs the necessary Python libraries using <code>pip</code>, ensuring the environment is ready for the machine learning tasks. These libraries are fundamental for data manipulation, machine learning algorithms, and model persistence.</p>
+            <div class="key-points">
+                <h4>Libraries Installed:</h4>
+                <ul>
+                    <li><code>pandas</code>: Essential for data manipulation and working with DataFrames.</li>
+                    <li><code>scikit-learn</code>: Provides a wide range of machine learning algorithms, preprocessing tools, and evaluation metrics.</li>
+                    <li><code>joblib</code>: Used for efficiently saving and loading Python objects, particularly large NumPy arrays, which is ideal for machine learning models and scalers.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Cell 3: Introduction to <code>detect.py</code></h2>
+            <h3>Markdown:</h3>
+            <pre><code>## Python Machine Learning Code (detect.py)
+
+This is the Python script responsible for feature extraction and URL classification. It includes functions for single URL detection and batch detection using a DataFrame.</code></pre>
+            <p>This markdown cell introduces the core logic for feature extraction and URL classification, which is encapsulated within the next code cell. It highlights that the code functions similarly to a standalone <code>detect.py</code> script.</p>
+            <div class="key-points">
+                <h4>Key Points:</h4>
+                <ul>
+                    <li>The code handles feature extraction from URLs and classifies them into categories: benign, malicious, or spam.</li>
+                    <li>It supports both single URL detection and batch processing of multiple URLs provided in a DataFrame.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Cell 4: Feature Extraction and URL Classification</h2>
+            <p>This cell contains the complete implementation of the URL detection logic, including functions for feature extraction and prediction. It's the operational heart of the URL classification system.</p>
+
+            <h3>Imports:</h3>
+            <pre><code>import pandas as pd
+import joblib
+from urllib.parse import urlparse
+import numpy as np
+from scipy.stats import entropy
+import re
+import sys
+import logging
+import os</code></pre>
+            <p>These imports bring in all necessary modules for data handling, model loading, URL parsing, numerical operations, statistical calculations, regular expressions, system interactions, logging, and file system operations.</p>
+
+            <h3>Logging Setup:</h3>
+            <pre><code>logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s', filename='detect.log')
+logger = logging.getLogger(__name__)</code></pre>
+            <p>Configures a logging system to record debug-level messages to a file named <code>detect.log</code>. This is crucial for monitoring the script's execution and debugging potential issues.</p>
+
+            <h3><code>extract_features(url)</code> Function:</h3>
+            <p>This function is responsible for transforming a raw URL into a set of numerical features that can be used by a machine learning model.</p>
+            <pre><code>def extract_features(url):
+    logger.debug(f"Extracting features for URL: {url}")
+    if not url or not isinstance(url, str) or not url.strip():
+        logger.error("Invalid URL: empty or not a string")
+        raise ValueError("URL must be a non-empty string")
+    if not re.match(r'^https?://', url, re.IGNORECASE):
+        logger.error("Invalid URL: must start with http:// or https://")
+        raise ValueError("URL must start with http:// or https://")
+
+    url = url.rstrip('/')
+    logger.debug(f"Normalized URL: {url}")
+    parsed = urlparse(url)
+    netloc = parsed.netloc.lower()
+    path = parsed.path.lower()
+    query = parsed.query.lower()
+
+    char_counts = np.bincount([ord(c) for c in netloc if ord(c) < 128])
+    char_probs = char_counts / char_counts.sum() if char_counts.sum() > 0 else np.array([1.0])
+    domain_entropy = entropy(char_probs[char_counts > 0])
+
+    tld = netloc.split('.')[-1] if '.' in netloc else ''
+    common_tlds = ['com', 'org', 'net', 'io', 'co', 'edu', 'gov']
+    tld_type = 0 if tld in common_tlds else 1 if len(tld) == 2 else 2
+
+    digits = sum(c.isdigit() for c in netloc)
+    letters = sum(c.isalpha() for c in netloc)
+    digit_letter_ratio = digits / (letters + 1) if letters > 0 else digits
+
+    special_chars = sum(1 for c in url if c in '!@#$%^&*()_+=[]{}|;:,<>?')
+
+    spam_words = r"(win|bet|free|movies|cash|lottery|bonus|click here|claim|offer)"
+    malicious_words = r"(login|secure|verify|bank|account|update|signin|confirm|webscr)"
+    has_spam_word = int(bool(re.search(spam_words, url.lower())))
+    has_malicious_word = int(bool(re.search(malicious_words, url.lower())))
+
+    features = {
+        'url_length': len(url),
+        'has_https': int(parsed.scheme == 'https'),
+        'dot_count': url.count('.'),
+        'has_ip': int(bool(re.search(r'\d+\.\d+\.\d+\.\d+', netloc))),
+        'has_spam_word': has_spam_word,
+        'has_malicious_word': has_malicious_word,
+        'slash_count': url.count('/'),
+        'hyphen_count': netloc.count('-'),
+        'subdomain_count': len(netloc.split('.')) - 2 if netloc else 0,
+        'has_query': int(bool(parsed.query)),
+        'path_length': len(path),
+        'domain_entropy': domain_entropy,
+        'tld_type': tld_type,
+        'digit_letter_ratio': digit_letter_ratio,
+        'special_char_count': special_chars,
+        'domain_length': len(netloc)
+    }
+    logger.debug(f"Extracted features: {features}")
+    return features</code></pre>
+            <h4>Key Feature Extraction Steps:</h4>
+            <ul>
+                <li><strong>Input Validation:</strong> Ensures the URL is a valid, non-empty string starting with <code>http://</code> or <code>https://</code>.</li>
+                <li><strong>Normalization & Parsing:</strong> Removes trailing slashes and parses the URL into components (domain, path, query).</li>
+                <li><strong>Domain Entropy:</strong> Calculates Shannon entropy of domain characters to quantify randomness, often higher in malicious URLs.</li>
+                <li><strong>TLD Analysis:</strong> Categorizes Top-Level Domains (TLDs) into common, two-character, or other types.</li>
+                <li><strong>Digit-to-Letter Ratio:</strong> Computes the ratio of digits to letters in the domain, useful for identifying IP-based or obfuscated domains.</li>
+                <li><strong>Special Character Count:</strong> Counts special characters in the URL, which can indicate phishing attempts.</li>
+                <li><strong>Keyword Detection:</strong> Checks for the presence of predefined spam-related or malicious-related keywords.</li>
+                <li><strong>Feature Dictionary:</strong> Compiles 16 distinct features, including URL length, HTTPS presence, dot count, IP presence, slash count, hyphen count, subdomain count, query presence, path length, and domain length.</li>
+            </ul>
+
+            <h3><code>predict_url(url)</code> Function:</h3>
+            <p>This function takes a URL, extracts its features, loads the pre-trained model and scaler, and then uses them to predict the URL's classification.</p>
+            <pre><code>def predict_url(url):
+    try:
+        features = extract_features(url)
+        X = pd.DataFrame([features])
+        logger.debug(f"Feature DataFrame shape: {X.shape}")
+
+        try:
+            model = joblib.load('model.pkl')
+            scaler = joblib.load('scaler.pkl')
+            logger.debug("Model and scaler loaded successfully")
+        except Exception as e:
+            logger.error(f"Failed to load model or scaler: {str(e)}")
+            raise
+
+        X_scaled = scaler.transform(X)
+        probs = model.predict_proba(X_scaled)[0]
+        label_idx = np.argmax(probs)
+        confidence = probs[label_idx]
+        labels = {0: 'benign', 1: 'malicious', 2: 'spam'}
+        logger.debug(f"Prediction: label={labels[label_idx]}, confidence={confidence:.2f}, probs={probs}")
+        return labels[label_idx], confidence, probs
+
+    except Exception as e:
+        logger.error(f"Prediction failed: {str(e)}")
+        raise</code></pre>
+            <h4>Prediction Steps:</h4>
+            <ul>
+                <li><strong>Feature Preparation:</strong> Calls <code>extract_features</code> and converts the result into a pandas DataFrame.</li>
+                <li><strong>Model & Scaler Loading:</strong> Loads the pre-trained machine learning model (<code>model.pkl</code>) and the feature scaler (<code>scaler.pkl</code>) using <code>joblib</code>.</li>
+                <li><strong>Scaling & Prediction:</strong> Scales the extracted features using the loaded scaler and then uses the model to predict class probabilities.</li>
+                <li><strong>Result Interpretation:</strong> Determines the most likely class based on the highest probability, calculates confidence, and maps numerical labels to human-readable strings (benign, malicious, spam).</li>
+                <li><strong>Error Handling:</strong> Includes robust error handling to catch and log issues during the prediction process.</li>
+            </ul>
+
+            <h3><code>run_single_detection(url)</code> Function:</h3>
+            <p>A utility function to perform detection for a single URL and print the results to the console.</p>
+            <pre><code>def run_single_detection(url):
+    try:
+        label, confidence, probs = predict_url(url)
+        print(f"URL: {url}")
+        print(f"Prediction: {label}, Confidence: {confidence:.2f}")
+        print(f"Probabilities: Benign={probs[0]:.2f}, Malicious={probs[1]:.2f}, Spam={probs[2]:.2f}")
+        return {'label': label, 'confidence': float(confidence), 'probs': [float(p) for p in probs]}
+    except Exception as e:
+        print(f"Error processing URL {url}: {str(e)}")
+        return {'error': str(e)}</code></pre>
+
+            <h3><code>run_batch_detection(df_urls)</code> Function:</h3>
+            <p>Designed for processing multiple URLs efficiently, this function iterates through a DataFrame of URLs and applies the prediction logic to each one, returning a DataFrame of results.</p>
+            <pre><code>def run_batch_detection(df_urls):
+    results = []
+    for index, row in df_urls.iterrows():
+        url = row['url']
+        try:
+            label, confidence, probs = predict_url(url)
+            results.append({
+                'url': url,
+                'prediction': label,
+                'confidence': float(confidence),
+                'prob_benign': float(probs[0]),
+                'prob_malicious': float(probs[1]),
+                'prob_spam': float(probs[2])
+            })
+        except Exception as e:
+            results.append({
+                'url': url,
+                'prediction': 'Error',
+                'confidence': 0.0,
+                'prob_benign': 0.0,
+                'prob_malicious': 0.0,
+                'prob_spam': 0.0,
+                'error_message': str(e)
+            })
+    return pd.DataFrame(results)</code></pre>
+        </section>
+
+        <section>
+            <h2>Cell 5: Introduction to <code>train_model.py</code></h2>
+            <h3>Markdown:</h3>
+            <pre><code>## Python Machine Learning Code (train_model.py)
+
+This script is used for training the machine learning model. We would typically run this once to generate `model.pkl` and `scaler.pkl`. For this notebook, We will upload the pre-trained models. However, this code is provided for reference if you wish to retrain the model with our own data.</code></pre>
+            <p>This markdown cell introduces the model training script, emphasizing that while pre-trained models are used in the notebook, the provided code allows users to retrain the model with their own datasets.</p>
+            <div class="key-points">
+                <h4>Key Points:</h4>
+                <ul>
+                    <li>The training script is responsible for generating the <code>model.pkl</code> (the trained machine learning model) and <code>scaler.pkl</code> (the fitted feature scaler).</li>
+                    <li>The code is included for reference, enabling users to understand the training process or retrain the model if needed.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Cell 6: Model Training</h2>
+            <p>This cell details the comprehensive process of training the machine learning model, from data loading and preprocessing to model selection and saving.</p>
+
+            <h3>Imports:</h3>
+            <pre><code>from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier, VotingClassifier
+from sklearn.svm import SVC
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split, cross_val_score, GridSearchCV
+from sklearn.metrics import accuracy_score, precision_score
+from sklearn.preprocessing import StandardScaler
+import warnings</code></pre>
+            <p>These imports provide all the necessary components from <code>scikit-learn</code> for building, training, evaluating, and tuning various machine learning models, along with utilities for data splitting and scaling.</p>
+
+            <h3>Warning Suppression:</h3>
+            <pre><code>warnings.filterwarnings("ignore", category=FutureWarning)</code></pre>
+            <p>Suppresses future warnings from libraries like scikit-learn to maintain a clean output during execution.</p>
+
+            <h3>Dataset Loading & Label Encoding:</h3>
+            <pre><code>try:
+    df = pd.read_csv('urls.csv')
+except FileNotFoundError:
+    print("Error: ml/urls.csv not found. Please upload it to the 'ml' directory.")
+    df = pd.DataFrame(columns=['url', 'label'])
+
+if not df.empty:
+    df['label'] = df['label'].map({'benign': 0, 'malicious': 1, 'spam': 2})</code></pre>
+            <p>Attempts to load <code>urls.csv</code>, which contains URLs and their corresponding labels. If the file is not found, it handles the error gracefully. It then maps the string labels ('benign', 'malicious', 'spam') to numerical representations (0, 1, 2) for model processing.</p>
+
+            <h3>Feature Extraction & Scaling:</h3>
+            <pre><code>    def extract_features(url):
+        # ... (same as in Cell 4) ...
+
+    features = df['url'].apply(extract_features).apply(pd.Series)
+    X = features
+    y = df['label']
+
+    scaler = StandardScaler()
+    X_scaled = scaler.fit_transform(X)
+    joblib.dump(scaler, 'scaler.pkl')
+    print("Scaler saved to ml/scaler.pkl")</code></pre>
+            <p>The <code>extract_features</code> function (re-defined for scope) is applied to all URLs in the dataset to generate the feature matrix <code>X</code>. A <code>StandardScaler</code> is then initialized, fitted to the features, and used to transform them (<code>X_scaled</code>). The fitted scaler is saved to <code>scaler.pkl</code> for consistent preprocessing during prediction.</p>
+
+            <h3>Train-Test Split & Class Weights:</h3>
+            <pre><code>    X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=42, stratify=y)
+    class_weights = {0: 2.79, 1: 2.98, 2: 3.27}</code></pre>
+            <p>The dataset is split into 80% training and 20% testing sets, ensuring that the class distribution is maintained (stratified split). Predefined <code>class_weights</code> are used to address potential class imbalance in the dataset, giving more importance to underrepresented classes during training.</p>
+
+            <h3>Model Definitions & Hyperparameter Grids:</h3>
+            <pre><code>    models = {
+        'RandomForest': RandomForestClassifier(class_weight=class_weights, random_state=42),
+        'SVM': SVC(probability=True, class_weight=class_weights, random_state=42),
+        'GradientBoosting': GradientBoostingClassifier(random_state=42),
+        'LogisticRegression': LogisticRegression(class_weight=class_weights, max_iter=1000, random_state=42)
+    }
+
+    param_grids = {
+        'RandomForest': {
+            'n_estimators': [500, 1000],
+            'max_depth': [20, 30, None],
+            'min_samples_split': [2, 5]
+        },
+        'SVM': {
+            'C': [1.0, 10.0],
+            'kernel': ['rbf', 'linear']
+        },
+        'GradientBoosting': {
+            'n_estimators': [100, 200],
+            'learning_rate': [0.05, 0.1],
+            'max_depth': [3, 5]
+        }
+    }</code></pre>
+            <p>A dictionary of various machine learning models (Random Forest, SVM, Gradient Boosting, Logistic Regression) is defined, each configured with class weights and a random state for reproducibility. Corresponding hyperparameter grids are set up for Random Forest, SVM, and Gradient Boosting to facilitate grid search for optimal performance.</p>
+
+            <h3>Model Training, Tuning & Evaluation:</h3>
+            <pre><code>    best_model = None
+    best_accuracy = 0
+    best_precision = 0
+    best_model_name = ''
+    best_params = {}
+
+    for name, model in models.items():
+        if name in param_grids:
+            grid_search = GridSearchCV(model, param_grids[name], cv=5, scoring='accuracy', n_jobs=-1)
+            grid_search.fit(X_train, y_train)
+            model = grid_search.best_estimator_
+            best_params[name] = grid_search.best_params_
+            print(f"{name} - Best Parameters: {grid_search.best_params_}")
+        else:
+            model.fit(X_train, y_train)
+            best_params[name] = {}
+
+        cv_accuracy = cross_val_score(model, X_scaled, y, cv=5, scoring='accuracy').mean()
+        cv_precision = cross_val_score(model, X_scaled, y, cv=5, scoring='precision_weighted').mean()
+        y_pred = model.predict(X_test)
+        accuracy = accuracy_score(y_test, y_pred)
+        precision = precision_score(y_test, y_pred, average='weighted')
+        print(f"{name} - Test Accuracy: {accuracy:.2f}, Test Precision: {precision:.2f}")
+
+        if accuracy > best_accuracy and precision >= 0.93:
+            best_accuracy = accuracy
+            best_precision = precision
+            best_model = model
+            best_model_name = name</code></pre>
+            <p>This section iterates through each defined model. For models with a hyperparameter grid, <code>GridSearchCV</code> is used with 5-fold cross-validation to find the best parameters. Each model is then evaluated using cross-validation accuracy and weighted precision, as well as test set accuracy and precision. The best performing model (based on accuracy and a precision threshold of 0.93) is tracked.</p>
+
+            <h3>Ensemble Model & Selection:</h3>
+            <pre><code>    ensemble = VotingClassifier(
+        estimators=[
+            ('rf', RandomForestClassifier(**best_params.get('RandomForest', {}), class_weight=class_weights, random_state=42)),
+            ('svm', SVC(**best_params.get('SVM', {}), probability=True, class_weight=class_weights, random_state=42)),
+            ('gb', GradientBoostingClassifier(**best_params.get('GradientBoosting', {}), random_state=42))
+        ],
+        voting='soft'
+    )
+    ensemble.fit(X_train, y_train)
+    y_pred_ensemble = ensemble.predict(X_test)
+    ensemble_accuracy = accuracy_score(y_test, y_pred_ensemble)
+    ensemble_precision = precision_score(y_test, y_pred_ensemble, average='weighted')
+    print(f"Ensemble - Test Accuracy: {ensemble_accuracy:.2f}, Test Precision: {ensemble_precision:.2f}")
+
+    if ensemble_accuracy > best_accuracy and ensemble_precision >= 0.93:
+        best_model = ensemble
+        best_accuracy = ensemble_accuracy
+        best_precision = ensemble_precision
+        best_model_name = 'Ensemble'</code></pre>
+            <p>A <code>VotingClassifier</code> is constructed, combining the best-tuned Random Forest, SVM, and Gradient Boosting models. It uses 'soft' voting, which averages predicted probabilities. The ensemble model is trained and evaluated, and if it outperforms the previously selected best single model (based on the same criteria), it becomes the new best model.</p>
+
+            <h3>Save Best Model & Feature Importance:</h3>
+            <pre><code>    if best_model:
+        joblib.dump(best_model, 'model.pkl')
+        print(f"Best model ({best_model_name}) saved to ml/model.pkl")
+    else:
+        print("No model met the criteria (accuracy > 0, precision >= 0.93).")
+
+    if best_model_name == 'RandomForest' or 'Ensemble' in best_model_name:
+        rf_model = best_model if best_model_name == 'RandomForest' else ensemble.estimators_[0]
+        feature_importance = pd.DataFrame({'Feature': X.columns, 'Importance': rf_model.feature_importances_})
+        print("\nFeature Importance:")
+        print(feature_importance.sort_values(by='Importance', ascending=False))
+else:
+    print("Skipping model training as urls.csv was not found or was empty.")</code></pre>
+            <p>The best performing model (either a single model or the ensemble) is saved to <code>model.pkl</code> for future use. If the best model is a Random Forest or includes one in the ensemble, its feature importances are extracted and printed, providing insights into which features are most influential in the classification process. The entire training process is skipped if the dataset is not found or is empty.</p>
+        </section>
+
+        <section>
+            <h2>Cell 7: Example URL Testing</h2>
+            <p>This cell demonstrates the usage of the URL detection functions with various example URLs, showcasing the model's real-world application.</p>
+            <h3>Code:</h3>
+            <pre><code>run_single_detection("https://www.google.com")
+run_single_detection("https://www.free_movies/w")
+run_single_detection("http://192.168.1.1/")
+
+# run_single_detection("http://malicious-site.com/login.php")</code></pre>
+            <h4>Testing Examples:</h4>
+            <ul>
+                <li><code>https://www.google.com</code>: Expected to be classified as <code>benign</code>.</li>
+                <li><code>https://www.free_movies/w</code>: Demonstrates detection of spam-related keywords.</li>
+                <li><code>http://192.168.1.1/</code>: Shows how IP addresses in the domain might lead to a <code>malicious</code> classification.</li>
+                <li>A commented-out example for a clearly malicious URL is also provided for reference.</li>
+            </ul>
+            <p>Each call to <code>run_single_detection</code> prints the URL, its predicted classification, confidence score, and the probabilities for each class (benign, malicious, spam).</p>
+        </section>
+
+        <section class="summary-box">
+            <h2>Summary of the Notebook</h2>
+            <p>The <code>malicious_url_detector.ipynb</code> notebook provides a comprehensive and self-contained system for detecting malicious URLs using machine learning. Its structured approach ensures robust URL classification, suitable for both research and practical deployment.</p>
+            <ul>
+                <li><strong>Feature Extraction:</strong> Converts raw URLs into 16 distinct numerical features, capturing various characteristics like length, entropy, and keyword presence.</li>
+                <li><strong>Model Training:</strong> Employs multiple machine learning models (Random Forest, SVM, Gradient Boosting, Logistic Regression) and an ensemble approach. It includes hyperparameter tuning and selects the best model based on accuracy and precision.</li>
+                <li><strong>Prediction:</strong> Offers flexible classification capabilities for both single URLs and batch processing of DataFrames, leveraging pre-trained models and scalers.</li>
+                <li><strong>Logging:</strong> Integrates a logging system to track operations and errors, facilitating debugging and monitoring.</li>
+                <li><strong>Output & Interpretability:</strong> Demonstrates predictions on example URLs and provides insights into feature importance, enhancing the interpretability of the model's decisions.</li>
+            </ul>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Malicious Website Detection Project. All rights reserved.</p>
+    </footer>
+</body>
+</html>
